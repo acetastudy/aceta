@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<title>ACETA</title>
+<meta name="description" content="ACETA çalışması olgu rapor formu">
+<meta name="theme-color" content="#123039">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ACETA">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="favicon-32.png">
+<link rel="manifest" href="manifest.webmanifest">
+<script>
+  /* ── AYAR: Apps Script web uygulamasının /exec ile biten linki (tırnakların arasına) ── */
+  var APP_URL = 'https://script.google.com/macros/s/AKfycbxkzeCrmxuUh1lZ2tFBeMtkhfDMKFucBA5c8-atFj0va7iUaAy0nbgbg6W6FayGBg23/exec';
+</script>
+<style>
+  html,body{margin:0;height:100%;background:#123039;overflow:hidden}
+  body{font-family:-apple-system,'Segoe UI',Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
+  #app{position:fixed;left:0;right:0;bottom:0;top:env(safe-area-inset-top);width:100%;height:calc(100% - env(safe-area-inset-top));border:0;background:#f4efe7}
+  #splash{position:fixed;inset:0;z-index:5;background:radial-gradient(circle at 50% 42%,#ffd6c8,#fec1ae 60%,#f7ad97);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity 1s ease}
+  #splash img{width:190px;height:190px;border-radius:44px;box-shadow:0 18px 40px rgba(170,70,40,.28);animation:pop .8s cubic-bezier(.2,.9,.3,1.2) both}
+  #splash .w{font-family:Georgia,'Times New Roman',serif;font-size:44px;color:#7a2a16;margin-top:22px;animation:up .8s .25s ease-out both}
+  #splash .w em{font-style:normal;color:#c9461f}
+  #splash .x{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:#9a4a33;margin-top:4px;animation:up .8s .4s ease-out both}
+  #splash.gone{opacity:0;pointer-events:none}
+  @keyframes pop{from{transform:scale(.6) rotate(-12deg);opacity:0}to{transform:none;opacity:1}}
+  @keyframes up{from{transform:translateY(10px);opacity:0}to{transform:none;opacity:1}}
+  #help{position:fixed;inset:0;z-index:10;background:rgba(18,48,57,.55);display:none;align-items:flex-end;justify-content:center}
+  #help.on{display:flex}
+  #help .s{background:#f4efe7;color:#16222b;width:100%;max-width:520px;border-radius:22px 22px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom));
+    box-shadow:0 -10px 30px rgba(0,0,0,.25);animation:sh .25s ease-out}
+  @keyframes sh{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+  #help h3{font-family:Georgia,serif;font-weight:400;font-size:26px;margin:0 0 4px}
+  #help .top{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+  #help .top img{width:52px;height:52px;border-radius:13px}
+  #help ol{margin:8px 0 0;padding:0;list-style:none;counter-reset:a}
+  #help li{counter-increment:a;display:flex;gap:12px;align-items:center;background:#fbf8f3;border:1px solid #e6ddd0;border-radius:14px;padding:12px;margin-bottom:8px;font-size:16px;line-height:1.35}
+  #help li:before{content:counter(a);flex:0 0 28px;height:28px;border-radius:50%;background:#137a6f;color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:14px}
+  #help .ic{display:inline-flex;vertical-align:middle;background:#e3efe9;color:#0d5f57;border-radius:8px;padding:3px 6px;margin:0 2px}
+  #help .note{font-size:13px;color:#5d6872;margin-top:6px}
+  #help button{width:100%;margin-top:10px;border:0;border-radius:14px;padding:14px;font-weight:700;font-size:16px;font-family:inherit;background:#e9e2d7;color:#16222b}
+  #err{position:fixed;inset:0;z-index:20;display:none;align-items:center;justify-content:center;padding:24px;background:#f4efe7;color:#9b1c1c;text-align:center;font-size:16px}
+</style>
+</head>
+<body>
+<div id="splash"><img src="logo.png" alt="ACETA"><div class="w">ACE<em>TA</em></div><div class="x">Olgu Rapor Formu</div></div>
+<iframe id="app" title="ACETA" allow="clipboard-write"></iframe>
+
+<div id="help" role="dialog" aria-labelledby="hh"><div class="s">
+  <div class="top"><img src="apple-touch-icon.png" alt=""><div><h3 id="hh">Ana ekrana ekle</h3><div class="note">ACETA telefonunuzda logosuyla bir uygulama gibi açılır.</div></div></div>
+  <div id="steps"></div>
+  <button id="hclose">Tamam</button>
+</div></div>
+<div id="err"></div>
+
+<script>
+(function () {
+  var standalone = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
+  var frame = document.getElementById('app'), splash = document.getElementById('splash');
+  var t0 = Date.now(), done = false;
+
+  if (!/^https:\/\/script\.google\.com\/.+\/exec/.test(APP_URL)) {
+    var er = document.getElementById('err');
+    er.textContent = 'Kurulum tamamlanmadı: index.html dosyasındaki APP_URL satırına Apps Script /exec linkini yapıştırın.';
+    er.style.display = 'flex'; splash.style.display = 'none'; return;
+  }
+  frame.src = APP_URL + (APP_URL.indexOf('?') < 0 ? '?' : '&') + 'kapi=1' + (standalone ? '&sa=1' : '');
+
+  // Açılış: logo en az 2 sn görünür, sonra 1 sn'de kaybolur (uygulama yüklenmeden kapanmaz; en geç 10 sn)
+  function kapat() {
+    if (done) return; done = true;
+    setTimeout(function () { splash.classList.add('gone'); setTimeout(function () { splash.remove(); }, 1000); },
+      Math.max(0, 2000 - (Date.now() - t0)));
+  }
+  frame.addEventListener('load', function () { setTimeout(kapat, 700); });
+  setTimeout(kapat, 10000);
+
+  // Ana ekrana ekle
+  var bip = null;
+  window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); bip = e; });
+  window.addEventListener('appinstalled', function () { bip = null; });
+
+  var ios = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var iosSafari = ios && !/CriOS|FxiOS|EdgiOS|OPiOS|GSA\//.test(navigator.userAgent);
+  var paylas = '<span class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M8 7l4-4 4 4"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg></span>';
+  var nokta = '<span class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg></span>';
+
+  function yardim() {
+    var html;
+    if (iosSafari) {
+      html = '<ol><li><span>Alttaki ' + paylas + ' <b>Paylaş</b> düğmesine dokunun.</span></li>' +
+             '<li><span>Listeyi aşağı kaydırıp <b>Ana Ekrana Ekle</b>\'yi seçin.</span></li>' +
+             '<li><span>Sağ üstte <b>Ekle</b>\'ye dokunun.</span></li></ol>';
+    } else if (ios) {
+      html = '<ol><li><span>Bu linki <b>Safari</b>\'de açın (iPhone\'da ana ekrana ekleme yalnızca Safari\'den yapılabilir).</span></li>' +
+             '<li><span>' + paylas + ' <b>Paylaş → Ana Ekrana Ekle → Ekle</b>.</span></li></ol>';
+    } else {
+      html = '<ol><li><span>Sağ üstteki ' + nokta + ' <b>menüye</b> dokunun.</span></li>' +
+             '<li><span><b>Ana ekrana ekle</b> veya <b>Uygulamayı yükle</b>\'yi seçin.</span></li>' +
+             '<li><span><b>Ekle / Yükle</b> ile onaylayın.</span></li></ol>';
+    }
+    document.getElementById('steps').innerHTML = html;
+    document.getElementById('help').classList.add('on');
+  }
+  document.getElementById('hclose').onclick = function () { document.getElementById('help').classList.remove('on'); };
+  document.getElementById('help').addEventListener('click', function (e) { if (e.target === this) this.classList.remove('on'); });
+
+  window.addEventListener('message', function (e) {
+    var o = e.origin || '';
+    if (!(/\.googleusercontent\.com$/.test(o) || o === 'https://script.google.com' || o === 'null' || o.indexOf('file:') === 0)) return;
+    if (!e.data || e.data.aceta !== 'yukle') return;
+    if (bip) {
+      var p = bip; bip = null;
+      p.prompt().catch(yardim);
+      p.userChoice && p.userChoice.then(function (r) { if (r && r.outcome !== 'accepted') bip = p; });
+    } else {
+      yardim();
+    }
+  });
+
+  if ('serviceWorker' in navigator) { navigator.serviceWorker.register('sw.js').catch(function () {}); }
+})();
+</script>
+</body>
+</html>

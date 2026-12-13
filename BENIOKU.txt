@@ -1,0 +1,10 @@
+ACETA KAPI SAYFASI (GitHub Pages)
+
+1) APP_URL hazır: uygulama linki index.html içine yerleştirildi (değiştirmeniz gerekmez).
+2) github.com'da ücretsiz hesap açın → sağ üst "+" → New repository → ad: aceta → Public → Create.
+3) "uploading an existing file" bağlantısına tıklayın → bu klasördeki TÜM dosyaları sürükleyin
+   (BENIOKU.txt dahil olabilir) → Commit changes.
+4) Settings → Pages → Branch: main, klasör: / (root) → Save. 1-2 dakika bekleyin.
+5) Link: https://KULLANICI-ADINIZ.github.io/aceta/  → merkezlere bu link gönderilir.
+
+Linki sonradan değiştirmek için: GitHub'da index.html → kalem simgesi → APP_URL satırı → Commit.
