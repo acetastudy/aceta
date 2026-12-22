@@ -80,8 +80,13 @@
       },
       {
        "id": "onami_alan",
-       "t": "text",
+       "t": "mc",
        "label": "Onamı alan kişi",
+       "choices": [
+        "Yasin Tire",
+        "Mehmet Akif Yazar",
+        "Gökhan Sertçakacılar"
+       ],
        "req": true
       }
      ]
@@ -198,9 +203,15 @@
       },
       {
        "id": "gebelik_testi",
-       "t": "text",
+       "t": "mc",
        "label": "Gebelik testi sonucu",
-       "help": "Doğurganlık çağındaki kadınlarda."
+       "choices": [
+        "Negatif",
+        "Pozitif",
+        "Uygulanmadı — erkek",
+        "Uygulanmadı — doğurganlık çağında değil"
+       ],
+       "req": true
       }
      ]
     },
