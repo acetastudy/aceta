@@ -12,14 +12,14 @@
      "title": "",
      "items": [
       {
-       "id": "site_no",
-       "t": "text",
-       "label": "Site No"
-      },
-      {
        "id": "arastirmaci",
-       "t": "text",
+       "t": "mc",
        "label": "Araştırmacı",
+       "choices": [
+        "Yasin Tire",
+        "Mehmet Akif Yazar",
+        "Gökhan Sertçakacılar"
+       ],
        "req": true
       },
       {
