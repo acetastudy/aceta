@@ -18,7 +18,7 @@
 <script>
   /* ── AYARLAR ── */
   var API_URL = 'https://script.google.com/macros/s/AKfycbxkzeCrmxuUh1lZ2tFBeMtkhfDMKFucBA5c8-atFj0va7iUaAy0nbgbg6W6FayGBg23/exec';
-  var SURUM = '1.1.13';
+  var SURUM = '1.1.14';
   var MERKEZLER = [{ key: '01', label: '01 - Bakırköy Sadi Konuk EAH' }, { key: '02', label: '02 - Atatürk Üniversitesi' }, { key: '03', label: '03 - Konya Şehir Hastanesi' }];
   var MONITOR = '03';
 </script>
@@ -83,6 +83,20 @@ textarea{resize:vertical;min-height:96px;line-height:1.4}
 .foot{display:flex;align-items:center;gap:10px;margin-top:12px;min-height:20px}
 #ver{font-size:10.5px;font-weight:500;letter-spacing:.03em;color:#9a9186;margin-left:auto}
 .a2hs{display:inline-flex;align-items:center;gap:6px;border:1.5px solid #cfe3dc;background:#e3efe9;color:var(--teal2);border-radius:99px;padding:7px 12px;font:700 13px var(--sans);cursor:pointer}
+.msel{position:relative}
+.msel-b{width:100%;display:flex;align-items:center;gap:8px;text-align:left;font:500 16px var(--sans);padding:11px 13px;border:1.5px solid var(--line);border-radius:14px;background:#fff;color:var(--ink);cursor:pointer;min-height:46px}
+.msel.acik .msel-b{border-color:var(--teal);box-shadow:0 0 0 4px rgba(19,122,111,.12)}
+.msel-t{flex:1;line-height:1.35}.msel-t.bos,select.bos{color:#8a8f96}
+.msel-c{width:10px;height:10px;border-right:2px solid #555;border-bottom:2px solid #555;transform:rotate(45deg) translateY(-3px);flex:0 0 auto}
+.msel.acik .msel-c{transform:rotate(-135deg) translateY(-2px)}
+.msel-p{margin-top:6px;border:1.5px solid var(--teal);border-radius:14px;background:#fff;padding:6px;box-shadow:0 8px 22px rgba(0,0,0,.12)}
+.msel-o{display:flex;align-items:center;gap:12px;padding:11px 10px;border-radius:10px;font-size:15.5px;cursor:pointer}
+.msel-o:has(input:checked){background:#e3efe9;color:var(--teal2);font-weight:600}
+.msel-o input{width:22px;height:22px;accent-color:var(--teal);flex:0 0 auto;margin:0}
+.msel-ok{width:100%;margin-top:6px;border:0;border-radius:10px;padding:11px;background:var(--teal);color:#fff;font:700 15px var(--sans);cursor:pointer}
+select{appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,#555 50%),linear-gradient(135deg,#555 50%,transparent 50%);
+ background-position:calc(100% - 20px) 50%,calc(100% - 14px) 50%;background-size:6px 6px,6px 6px;background-repeat:no-repeat;padding-right:38px}
+.fld.bad select,.fld.bad .msel-b{border-color:var(--warn)!important}
 .hidden{display:none!important}
 /* form */
 .fhead{position:sticky;top:calc(65px + env(safe-area-inset-top));z-index:4;background:var(--bg);padding:6px 0 8px;margin:-4px 0 6px;border-bottom:1px solid var(--line)}
@@ -502,18 +516,48 @@ function alanCiz(it, s) {
     var p = String(V[it.id] || '').split(':'); hh.value = p[0] || ''; mm.value = p[1] || '';
     var dset = function () { var h = hh.value.replace(/\D/g, ''), m = mm.value.replace(/\D/g, ''); V[it.id] = (h || m) ? (h || '0') + ':' + ('0' + (m || '0')).slice(-2) : ''; degisti(); };
     hh.oninput = mm.oninput = dset; dw.appendChild(hh); dw.appendChild(el('span', null, 'sa')); dw.appendChild(mm); dw.appendChild(el('span', null, 'dk')); w.appendChild(dw);
-  } else if (tip === 'mc' || tip === 'cb') {
+  } else if (tip === 'mc' && it.choices.length >= 3) {
+    // açılır menü (tek seçim)
+    w.appendChild(lab(it, fid));
+    var se = el('select'); se.id = fid;
+    var o0 = el('option', null, 'Seçin'); o0.value = ''; se.appendChild(o0);
+    it.choices.forEach(function (c) { var op = el('option', null, c); op.value = c; se.appendChild(op); });
+    if (V[it.id] && it.choices.indexOf(V[it.id]) < 0) { var ox = el('option', null, V[it.id]); ox.value = V[it.id]; se.appendChild(ox); }
+    se.value = V[it.id] || '';
+    se.onchange = function () { V[it.id] = se.value; se.classList.toggle('bos', !se.value); degisti(); };
+    se.classList.toggle('bos', !se.value);
+    w.appendChild(se);
+  } else if (tip === 'cb') {
+    // açılır çoklu seçim
     w.appendChild(lab(it));
-    var uzun = it.choices.some(function (c) { return c.length > 16; }) || it.choices.length > 4;
+    var ms = el('div', 'msel'), mb = el('button', 'msel-b'), mt = el('span', 'msel-t'), mp = el('div', 'msel-p hidden');
+    mb.type = 'button'; mb.appendChild(mt); mb.appendChild(el('span', 'msel-c'));
+    var ozet = function () { var a = Array.isArray(V[it.id]) ? V[it.id] : []; mt.textContent = a.length ? a.join(', ') : 'Seçin'; mt.classList.toggle('bos', !a.length); };
+    it.choices.forEach(function (c) {
+      var row = el('label', 'msel-o'), ck = el('input'); ck.type = 'checkbox';
+      ck.checked = Array.isArray(V[it.id]) && V[it.id].indexOf(c) >= 0;
+      ck.onchange = function () {
+        var a = Array.isArray(V[it.id]) ? V[it.id].slice() : []; var i = a.indexOf(c);
+        if (ck.checked && i < 0) a.push(c); if (!ck.checked && i >= 0) a.splice(i, 1);
+        V[it.id] = it.choices.filter(function (x) { return a.indexOf(x) >= 0; }); ozet(); degisti();
+      };
+      row.appendChild(ck); row.appendChild(el('span', null, c)); mp.appendChild(row);
+    });
+    var tamam = el('button', 'msel-ok', 'Tamam'); tamam.type = 'button'; mp.appendChild(tamam);
+    mb.onclick = function () { var ac = mp.classList.contains('hidden'); document.querySelectorAll('.msel-p').forEach(function (x) { x.classList.add('hidden'); }); mp.classList.toggle('hidden', !ac); ms.classList.toggle('acik', ac); };
+    tamam.onclick = function () { mp.classList.add('hidden'); ms.classList.remove('acik'); };
+    ozet(); ms.appendChild(mb); ms.appendChild(mp); w.appendChild(ms);
+  } else if (tip === 'mc') {
+    // iki seçenek: butonlar
+    w.appendChild(lab(it));
+    var uzun = it.choices.some(function (c) { return c.length > 16; });
     var o = el('div', 'opts' + (uzun ? ' col' : ''));
     it.choices.forEach(function (c) {
-      var bt = el('button', 'opt' + (tip === 'cb' ? ' cbx' : ''), c); bt.type = 'button';
-      var secili = function () { var v = V[it.id]; return tip === 'cb' ? (Array.isArray(v) && v.indexOf(c) >= 0) : v === c; };
-      bt.classList.toggle('on', secili());
+      var bt = el('button', 'opt', c); bt.type = 'button';
+      bt.classList.toggle('on', V[it.id] === c);
       bt.onclick = function () {
-        if (tip === 'cb') { var a = Array.isArray(V[it.id]) ? V[it.id].slice() : []; var i = a.indexOf(c); if (i >= 0) a.splice(i, 1); else a.push(c); V[it.id] = a; }
-        else V[it.id] = V[it.id] === c ? '' : c;
-        o.querySelectorAll('.opt').forEach(function (x) { x.classList.toggle('on', tip === 'cb' ? (V[it.id] || []).indexOf(x.textContent) >= 0 : V[it.id] === x.textContent); });
+        V[it.id] = V[it.id] === c ? '' : c;
+        o.querySelectorAll('.opt').forEach(function (x) { x.classList.toggle('on', V[it.id] === x.textContent); });
         degisti();
       };
       o.appendChild(bt);
