@@ -18,7 +18,7 @@
 <script>
   /* ── AYARLAR ── */
   var API_URL = 'https://script.google.com/macros/s/AKfycbxkzeCrmxuUh1lZ2tFBeMtkhfDMKFucBA5c8-atFj0va7iUaAy0nbgbg6W6FayGBg23/exec';
-  var SURUM = '1.1.14';
+  var SURUM = '1.1.15';
   var MERKEZLER = [{ key: '01', label: '01 - Bakırköy Sadi Konuk EAH' }, { key: '02', label: '02 - Atatürk Üniversitesi' }, { key: '03', label: '03 - Konya Şehir Hastanesi' }];
   var MONITOR = '03';
 </script>
@@ -97,6 +97,7 @@ textarea{resize:vertical;min-height:96px;line-height:1.4}
 select{appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,#555 50%),linear-gradient(135deg,#555 50%,transparent 50%);
  background-position:calc(100% - 20px) 50%,calc(100% - 14px) 50%;background-size:6px 6px,6px 6px;background-repeat:no-repeat;padding-right:38px}
 .fld.bad select,.fld.bad .msel-b{border-color:var(--warn)!important}
+.kisisec{border:1.5px solid #e9b949;background:#fdf6e3}.kisisec .num{background:#e9b949;color:#fff}
 .hidden{display:none!important}
 /* form */
 .fhead{position:sticky;top:calc(65px + env(safe-area-inset-top));z-index:4;background:var(--bg);padding:6px 0 8px;margin:-4px 0 6px;border-bottom:1px solid var(--line)}
@@ -393,7 +394,19 @@ function renderPatient() {
   $('p-merkez').textContent = mlabel(D.olgu.slice(0, 2)) + (D.kayitli ? '' : ' · yeni olgu') + (S.kisi ? ' · ' + S.kisi : '');
   var n = Object.keys(D.durum).length, T = FORMS.length;
   $('p-bar').style.width = Math.round(100 * n / T) + '%'; $('p-oz').textContent = n + ' / ' + T + ' form girildi';
-  if (!S.kisi) { var w = el('div', 'err', 'Form doldurmak için ana ekranda Araştırmacı seçin.'); b.appendChild(w); }
+  if (!S.kisi) {
+    var kc = el('div', 'card kisisec');
+    var st = el('div', 'step'); st.appendChild(el('div', 'num', '!')); st.appendChild(el('b', null, 'Form doldurmak için araştırmacıyı seçin')); kc.appendChild(st);
+    var ks = el('select'); ks.setAttribute('aria-label', 'Araştırmacı');
+    var doldur = function (list) {
+      ks.innerHTML = ''; var o0 = el('option', null, 'Araştırmacı seçin'); o0.value = ''; ks.appendChild(o0);
+      list.forEach(function (a) { var o = el('option', null, a); o.value = a; ks.appendChild(o); });
+    };
+    if (S.kisiler) doldur(S.kisiler);
+    else { doldur([]); api('arastirmacilar', { m: S.m }).then(function (j) { S.kisiler = j.liste; setKisiler(j.liste); doldur(j.liste); }, function (e) { err(e.message); }); }
+    ks.onchange = function () { if (!ks.value) return; $('h-k').value = ks.value; homeState(); renderPatient(); toast(ks.value + ' seçildi'); };
+    kc.appendChild(ks); b.appendChild(kc);
+  }
   var g = null;
   FORMS.forEach(function (f) {
     var c = rk(f.when);
