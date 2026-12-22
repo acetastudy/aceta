@@ -18,7 +18,7 @@
 <script>
   /* ── AYARLAR ── */
   var API_URL = 'https://script.google.com/macros/s/AKfycbxkzeCrmxuUh1lZ2tFBeMtkhfDMKFucBA5c8-atFj0va7iUaAy0nbgbg6W6FayGBg23/exec';
-  var SURUM = '1.1.12';
+  var SURUM = '1.1.13';
   var MERKEZLER = [{ key: '01', label: '01 - Bakırköy Sadi Konuk EAH' }, { key: '02', label: '02 - Atatürk Üniversitesi' }, { key: '03', label: '03 - Konya Şehir Hastanesi' }];
   var MONITOR = '03';
 </script>
@@ -487,7 +487,7 @@ function alanCiz(it, s) {
     w.appendChild(lab(it, fid));
     inp = el('input'); inp.id = fid;
     inp.type = { text: 'text', num: 'text', dt: 'datetime-local', date: 'date', time: 'time' }[tip];
-    if (tip === 'num') { inp.inputMode = 'decimal'; inp.placeholder = it.min + ' – ' + it.max; }
+    if (tip === 'num') { inp.inputMode = 'decimal'; }
     inp.value = V[it.id] != null ? String(V[it.id]).replace(' ', 'T') : '';
     if (tip !== 'dt') inp.value = V[it.id] != null ? V[it.id] : '';
     if (tip === 'dt' && V[it.id]) inp.value = dtInput(V[it.id]);
