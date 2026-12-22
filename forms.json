@@ -1,0 +1,3182 @@
+{
+ "surum": 1,
+ "crf": "CRF Sürüm 4.1",
+ "forms": [
+  {
+   "code": "F00",
+   "title": "0. Form ve Olgu Kimliği",
+   "when": "Tarama",
+   "sections": [
+    {
+     "id": "S0",
+     "title": "",
+     "items": [
+      {
+       "id": "site_no",
+       "t": "text",
+       "label": "Site No"
+      },
+      {
+       "id": "arastirmaci",
+       "t": "text",
+       "label": "Araştırmacı",
+       "req": true
+      },
+      {
+       "id": "tarama_no",
+       "t": "text",
+       "label": "Tarama (Screening) No",
+       "req": true
+      },
+      {
+       "id": "hasta_turu",
+       "t": "mc",
+       "label": "Hasta türü",
+       "choices": [
+        "Pilot hasta (merkez başına ilk 5)",
+        "Ana çalışma (randomize)"
+       ],
+       "req": true
+      },
+      {
+       "t": "note",
+       "label": "Bu form KÖR araştırmacı tarafından doldurulur. Randomizasyon grubu (asetaminofen / plasebo) bu forma HİÇBİR koşulda yazılmaz; yalnızca randomizasyon no ve ilaç kiti no kaydedilir.",
+       "tone": "warn"
+      },
+      {
+       "t": "note",
+       "label": "Tüm postoperatif zamanlar Bölüm 5'te tanımlanan T0 referansına göre kaydedilir."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "code": "F01",
+   "title": "1. Bilgilendirilmiş Onam ve Uygunluk",
+   "when": "Tarama",
+   "sections": [
+    {
+     "id": "S0",
+     "title": "",
+     "items": [
+      {
+       "id": "onam_alindi",
+       "t": "mc",
+       "label": "Yazılı bilgilendirilmiş onam alındı",
+       "choices": [
+        "Evet",
+        "Hayır"
+       ],
+       "req": true,
+       "help": "Hayır ise hasta çalışmaya ALINAMAZ."
+      },
+      {
+       "id": "onam_zamani",
+       "t": "dt",
+       "label": "Onam tarihi ve saati",
+       "req": true,
+       "help": "Cerrahiden önce olmalıdır."
+      },
+      {
+       "id": "onami_alan",
+       "t": "text",
+       "label": "Onamı alan kişi",
+       "req": true
+      }
+     ]
+    },
+    {
+     "id": "S1",
+     "title": "1.1 Dahil Etme Kriterleri — hepsi EVET olmalıdır",
+     "items": [
+      {
+       "id": "dahil_onam",
+       "t": "mc",
+       "label": "1. Yazılı bilgilendirilmiş onam alındı",
+       "choices": [
+        "Evet",
+        "Hayır"
+       ],
+       "req": true
+      },
+      {
+       "id": "dahil_yas18",
+       "t": "mc",
+       "label": "2. Yaş ≥ 18 yıl",
+       "choices": [
+        "Evet",
+        "Hayır"
+       ],
+       "req": true
+      },
+      {
+       "id": "dahil_asa",
+       "t": "mc",
+       "label": "3. ASA fiziksel durum I, II veya III",
+       "choices": [
+        "Evet",
+        "Hayır"
+       ],
+       "req": true
+      },
+      {
+       "id": "dahil_elektif",
+       "t": "mc",
+       "label": "4. Elektif kardiyak dışı abdominal cerrahi planlanmış ve beklenen cerrahi süre ≥ 2 saat",
+       "choices": [
+        "Evet",
+        "Hayır"
+       ],
+       "req": true
+      },
+      {
+       "id": "dahil_genel",
+       "t": "mc",
+       "label": "5. Genel anestezi planlanmış",
+       "choices": [
+        "Evet",
+        "Hayır"
+       ],
+       "req": true
+      },
+      {
+       "id": "dahil_kalis48",
+       "t": "mc",
+       "label": "6. Planlanan hastanede kalış süresi en az 48 saat",
+       "choices": [
+        "Evet",
+        "Hayır"
+       ],
+       "req": true
+      }
+     ]
+    },
+    {
+     "id": "S2",
+     "title": "1.2 Dışlama Kriterleri — hepsi HAYIR olmalıdır",
+     "items": [
+      {
+       "id": "disla_gebelik",
+       "t": "mc",
+       "label": "1. Gebelik veya emzirme (doğurganlık çağındaki kadınlarda gebelik testi sonucu aşağıya kaydedilir)",
+       "choices": [
+        "Evet",
+        "Hayır"
+       ],
+       "req": true
+      },
+      {
+       "id": "disla_norolojik",
+       "t": "mc",
+       "label": "2. Nörolojik defisit veya kronik ağrı hastalığı",
+       "choices": [
+        "Evet",
+        "Hayır"
+       ],
+       "req": true
+      },
+      {
+       "id": "disla_rejyonal",
+       "t": "mc",
+       "label": "3. Postoperatif ağrı için rejyonal anestezi tekniği planlanmış (epidural, TAP, ESP, spinal vb.)",
+       "choices": [
+        "Evet",
+        "Hayır"
+       ],
+       "req": true
+      },
+      {
+       "id": "disla_acil",
+       "t": "mc",
+       "label": "4. Acil cerrahi",
+       "choices": [
+        "Evet",
+        "Hayır"
+       ],
+       "req": true
+      },
+      {
+       "id": "gebelik_testi",
+       "t": "text",
+       "label": "Gebelik testi sonucu",
+       "help": "Doğurganlık çağındaki kadınlarda."
+      }
+     ]
+    },
+    {
+     "id": "S3",
+     "title": "Uygunluk",
+     "items": [
+      {
+       "id": "uygun",
+       "t": "mc",
+       "label": "Hasta uygun mu?",
+       "choices": [
+        "EVET — randomize edilebilir",
+        "HAYIR — tarama başarısız"
+       ],
+       "req": true
+      },
+      {
+       "id": "tarama_basarisiz_neden",
+       "t": "text",
+       "label": "Tarama başarısız nedeni",
+       "showIf": {
+        "f": "uygun",
+        "in": [
+         "HAYIR — tarama başarısız"
+        ]
+       },
+       "req": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "code": "F02",
+   "title": "2. Demografik ve Morfometrik Veriler",
+   "when": "Tarama",
+   "sections": [
+    {
+     "id": "S0",
+     "title": "",
+     "items": [
+      {
+       "id": "yas",
+       "t": "num",
+       "label": "Yaş (yıl)",
+       "min": 18,
+       "max": 110,
+       "req": true
+      },
+      {
+       "id": "cinsiyet",
+       "t": "mc",
+       "label": "Cinsiyet",
+       "choices": [
+        "Kadın",
+        "Erkek"
+       ],
+       "req": true
+      },
+      {
+       "id": "boy",
+       "t": "num",
+       "label": "Boy (cm)",
+       "min": 100,
+       "max": 230,
+       "req": true,
+       "unit": "cm"
+      },
+      {
+       "id": "kilo",
+       "t": "num",
+       "label": "Kilo (kg)",
+       "min": 30,
+       "max": 250,
+       "req": true,
+       "unit": "kg"
+      },
+      {
+       "id": "vki",
+       "t": "calc",
+       "label": "VKİ (kg/m²)",
+       "expr": "kilo / ((boy/100)*(boy/100))",
+       "dec": 1,
+       "unit": "kg/m²"
+      },
+      {
+       "id": "asa",
+       "t": "mc",
+       "label": "ASA sınıfı",
+       "choices": [
+        "I",
+        "II",
+        "III"
+       ],
+       "req": true
+      },
+      {
+       "id": "irk",
+       "t": "mc",
+       "label": "Irk / Etnisite",
+       "choices": [
+        "Beyaz",
+        "Siyah",
+        "Asyalı",
+        "Diğer",
+        "Bildirilmedi"
+       ],
+       "req": true
+      },
+      {
+       "id": "irk_diger",
+       "t": "text",
+       "label": "Diğer ırk / etnisite",
+       "showIf": {
+        "f": "irk",
+        "in": [
+         "Diğer"
+        ]
+       },
+       "req": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "code": "F03",
+   "title": "3. Preoperatif Değerlendirme",
+   "when": "Preop",
+   "sections": [
+    {
+     "id": "S0",
+     "title": "",
+     "items": [
+      {
+       "id": "sigara",
+       "t": "mc",
+       "label": "Sigara kullanımı",
+       "choices": [
+        "Hiç kullanmamış",
+        "Bırakmış",
+        "Aktif içici"
+       ],
+       "req": true
+      },
+      {
+       "id": "komorbidite",
+       "t": "cb",
+       "label": "Komorbiditeler (uygun olanların tümünü işaretleyiniz)",
+       "choices": [
+        "Hipertansiyon",
+        "Diyabetes mellitus",
+        "Koroner arter hastalığı",
+        "Kalp yetmezliği",
+        "KOAH / astım",
+        "Kronik böbrek hastalığı",
+        "Karaciğer hastalığı",
+        "Malignite",
+        "Obstrüktif uyku apnesi",
+        "Serebrovasküler olay",
+        "Tiroid hastalığı",
+        "Yok"
+       ],
+       "req": true
+      },
+      {
+       "id": "komorbidite_diger",
+       "t": "text",
+       "label": "Diğer komorbidite"
+      },
+      {
+       "t": "hdr",
+       "label": "Preoperatif kronik ilaç kullanımı (ağrı ile ilişkili)"
+      },
+      {
+       "id": "kronik_opioid",
+       "t": "mc",
+       "label": "Kronik opioid kullanımı",
+       "choices": [
+        "Hayır",
+        "Evet"
+       ],
+       "req": true
+      },
+      {
+       "id": "kronik_opioid_detay",
+       "t": "text",
+       "label": "Kronik opioid — ilaç ve günlük doz",
+       "showIf": {
+        "f": "kronik_opioid",
+        "in": [
+         "Evet"
+        ]
+       },
+       "req": true
+      },
+      {
+       "id": "nsaii",
+       "t": "mc",
+       "label": "Düzenli NSAİİ / parasetamol",
+       "choices": [
+        "Hayır",
+        "Evet"
+       ],
+       "req": true
+      },
+      {
+       "id": "nsaii_detay",
+       "t": "text",
+       "label": "NSAİİ / parasetamol — ilaç ve doz",
+       "showIf": {
+        "f": "nsaii",
+        "in": [
+         "Evet"
+        ]
+       },
+       "req": true
+      },
+      {
+       "id": "antidepresan",
+       "t": "mc",
+       "label": "Antidepresan / antiepileptik (gabapentinoid vb.)",
+       "choices": [
+        "Hayır",
+        "Evet"
+       ],
+       "req": true
+      },
+      {
+       "id": "antidepresan_detay",
+       "t": "text",
+       "label": "Antidepresan / antiepileptik — ilaç ve doz",
+       "showIf": {
+        "f": "antidepresan",
+        "in": [
+         "Evet"
+        ]
+       },
+       "req": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "code": "F04",
+   "title": "4. Randomizasyon ve Çalışma İlacı (Kör Kayıt)",
+   "when": "Preop",
+   "sections": [
+    {
+     "id": "S0",
+     "title": "",
+     "items": [
+      {
+       "t": "note",
+       "label": "Randomizasyon grubu (asetaminofen / plasebo) bu forma yazılmaz.",
+       "tone": "warn"
+      },
+      {
+       "id": "randomizasyon_zamani",
+       "t": "dt",
+       "label": "Randomizasyon tarihi / saati",
+       "req": true
+      },
+      {
+       "id": "kit_no",
+       "t": "text",
+       "label": "Çalışma ilacı kiti / kutu numarası",
+       "req": true
+      }
+     ]
+    },
+    {
+     "id": "S1",
+     "title": "4.1 Preoperatif çalışma ilacı dozu (Doz 0 — cerrahiden 30 dk önce)",
+     "items": [
+      {
+       "id": "doz0",
+       "t": "mc",
+       "label": "Doz 0 uygulandı",
+       "choices": [
+        "Evet",
+        "Hayır"
+       ],
+       "req": true
+      },
+      {
+       "id": "doz0_neden",
+       "t": "text",
+       "label": "Doz 0 uygulanmadıysa neden",
+       "showIf": {
+        "f": "doz0",
+        "in": [
+         "Hayır"
+        ]
+       },
+       "req": true
+      },
+      {
+       "id": "doz0_zamani",
+       "t": "dt",
+       "label": "Uygulama tarihi / saati",
+       "showIf": {
+        "f": "doz0",
+        "in": [
+         "Evet"
+        ]
+       },
+       "req": true
+      },
+      {
+       "id": "doz0_dk_once",
+       "t": "num",
+       "label": "Cerrahi başlangıcına göre süre (dakika önce)",
+       "min": 0,
+       "max": 300,
+       "showIf": {
+        "f": "doz0",
+        "in": [
+         "Evet"
+        ]
+       },
+       "unit": "dk",
+       "help": "Hedef: 30 dk"
+      }
+     ]
+    },
+    {
+     "id": "S2",
+     "title": "4.2 Standart preoperatif eş-tedavi (tüm hastalar — protokol zorunlu)",
+     "items": [
+      {
+       "id": "dexketo",
+       "t": "mc",
+       "label": "Deksketoprofen IV (preoperatif) 50 mg uygulandı",
+       "choices": [
+        "Evet",
+        "Hayır"
+       ],
+       "req": true
+      },
+      {
+       "id": "dexketo_saat",
+       "t": "time",
+       "label": "Deksketoprofen saati",
+       "showIf": {
+        "f": "dexketo",
+        "in": [
+         "Evet"
+        ]
+       },
+       "req": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "code": "F05",
+   "title": "5. Cerrahi ve Anestezi Verileri",
+   "when": "Ameliyathane",
+   "sections": [
+    {
+     "id": "S0",
+     "title": "",
+     "items": [
+      {
+       "id": "cerrahi_tarihi",
+       "t": "date",
+       "label": "Cerrahi tarihi",
+       "req": true
+      },
+      {
+       "id": "islem_adi",
+       "t": "text",
+       "label": "Cerrahi tipi / işlem adı",
+       "req": true
+      },
+      {
+       "id": "yaklasim",
+       "t": "mc",
+       "label": "Cerrahi yaklaşım",
+       "choices": [
+        "Açık",
+        "Laparoskopik",
+        "Robotik",
+        "Laparoskopiden açığa dönüş"
+       ],
+       "req": true
+      },
+      {
+       "id": "anestezi_turu",
+       "t": "mc",
+       "label": "Anestezi türü",
+       "choices": [
+        "Genel anestezi (protokol gereği zorunlu)",
+        "Diğer"
+       ],
+       "req": true
+      },
+      {
+       "t": "note",
+       "label": "Genel anestezi dışı → protokol sapması bildiriniz (Bölüm 15).",
+       "showIf": {
+        "f": "anestezi_turu",
+        "in": [
+         "Diğer"
+        ]
+       },
+       "tone": "warn"
+      },
+      {
+       "id": "idame",
+       "t": "mc",
+       "label": "Anestezi idamesi",
+       "choices": [
+        "İnhalasyon",
+        "TİVA",
+        "Diğer"
+       ],
+       "req": true
+      },
+      {
+       "id": "idame_inhalasyon",
+       "t": "text",
+       "label": "İnhalasyon ajanı",
+       "showIf": {
+        "f": "idame",
+        "in": [
+         "İnhalasyon"
+        ]
+       },
+       "req": true
+      },
+      {
+       "id": "idame_diger",
+       "t": "text",
+       "label": "Diğer idame",
+       "showIf": {
+        "f": "idame",
+        "in": [
+         "Diğer"
+        ]
+       },
+       "req": true
+      },
+      {
+       "id": "induksiyon_saati",
+       "t": "time",
+       "label": "Anestezi indüksiyon saati",
+       "req": true
+      },
+      {
+       "id": "insizyon_saati",
+       "t": "time",
+       "label": "Cerrahi kesi (insizyon) saati",
+       "req": true
+      },
+      {
+       "id": "bitis_saati",
+       "t": "time",
+       "label": "Cerrahi bitiş saati",
+       "req": true
+      },
+      {
+       "id": "ekstubasyon_saati",
+       "t": "time",
+       "label": "Ekstübasyon saati",
+       "req": true
+      },
+      {
+       "id": "pacu_varis_saati",
+       "t": "time",
+       "label": "PACU'ya varış saati",
+       "req": true
+      },
+      {
+       "id": "cerrahi_sure",
+       "t": "dur",
+       "label": "Gerçekleşen cerrahi süre (saat : dakika)",
+       "req": true
+      },
+      {
+       "id": "anestezi_sure",
+       "t": "dur",
+       "label": "Anestezi süresi (saat : dakika)",
+       "req": true
+      },
+      {
+       "t": "hdr",
+       "label": "T0 tanımı",
+       "help": "Tüm postoperatif zaman noktaları (6., 12. … 48. saat) CERRAHİ BİTİŞ SAATİ referans alınarak hesaplanır."
+      },
+      {
+       "id": "t0",
+       "t": "dt",
+       "label": "T0 — tarih ve saat",
+       "req": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "code": "F06",
+   "title": "6. İntraoperatif İlaç Uygulamaları",
+   "when": "Ameliyathane",
+   "sections": [
+    {
+     "id": "S0",
+     "title": "6.1 Standart zorunlu eş-tedaviler (tüm hastalar)",
+     "items": [
+      {
+       "id": "fentanil_ind",
+       "t": "mc",
+       "label": "Fentanil (indüksiyon) 1,5 µg/kg uygulandı",
+       "choices": [
+        "Evet",
+        "Hayır"
+       ],
+       "req": true
+      },
+      {
+       "id": "fentanil_ind_doz",
+       "t": "num",
+       "label": "Fentanil (indüksiyon) 1,5 µg/kg — doz",
+       "min": 0,
+       "max": 500,
+       "showIf": {
+        "f": "fentanil_ind",
+        "in": [
+         "Evet"
+        ]
+       },
+       "unit": "µg",
+       "req": true
+      },
+      {
+       "id": "fentanil_ind_saat",
+       "t": "time",
+       "label": "Fentanil (indüksiyon) 1,5 µg/kg — saat",
+       "showIf": {
+        "f": "fentanil_ind",
+        "in": [
+         "Evet"
+        ]
+       },
+       "req": true
+      },
+      {
+       "id": "deksametazon",
+       "t": "mc",
+       "label": "Deksametazon IV (indüksiyon sonrası) 8 mg uygulandı",
+       "choices": [
+        "Evet",
+        "Hayır"
+       ],
+       "req": true
+      },
+      {
+       "id": "deksametazon_saat",
+       "t": "time",
+       "label": "Deksametazon IV (indüksiyon sonrası) 8 mg — saat",
+       "showIf": {
+        "f": "deksametazon",
+        "in": [
+         "Evet"
+        ]
+       },
+       "req": true
+      },
+      {
+       "id": "ondansetron",
+       "t": "mc",
+       "label": "Ondansetron IV (cerrahi bitiminden ≥30 dk önce) 4 mg uygulandı",
+       "choices": [
+        "Evet",
+        "Hayır"
+       ],
+       "req": true
+      },
+      {
+       "id": "ondansetron_saat",
+       "t": "time",
+       "label": "Ondansetron IV (cerrahi bitiminden ≥30 dk önce) 4 mg — saat",
+       "showIf": {
+        "f": "ondansetron",
+        "in": [
+         "Evet"
+        ]
+       },
+       "req": true
+      },
+      {
+       "id": "tramadol_iop",
+       "t": "mc",
+       "label": "Tramadol IV (cerrahi bitiminden ≥30 dk önce) 2 mg/kg uygulandı",
+       "choices": [
+        "Evet",
+        "Hayır"
+       ],
+       "req": true
+      },
+      {
+       "id": "tramadol_iop_doz",
+       "t": "num",
+       "label": "Tramadol IV (cerrahi bitiminden ≥30 dk önce) 2 mg/kg — doz",
+       "min": 0,
+       "max": 400,
+       "showIf": {
+        "f": "tramadol_iop",
+        "in": [
+         "Evet"
+        ]
+       },
+       "unit": "mg",
+       "req": true
+      },
+      {
+       "id": "tramadol_iop_saat",
+       "t": "time",
+       "label": "Tramadol IV (cerrahi bitiminden ≥30 dk önce) 2 mg/kg — saat",
+       "showIf": {
+        "f": "tramadol_iop",
+        "in": [
+         "Evet"
+        ]
+       },
+       "req": true
+      }
+     ]
+    },
+    {
+     "id": "S1",
+     "title": "6.2 İntraoperatif aralıklı fentanil bolusları",
+     "items": [
+      {
+       "t": "note",
+       "label": "Yaklaşık 30–45 dk'da bir, 1 µg/kg."
+      },
+      {
+       "id": "bolus",
+       "t": "rows",
+       "label": "Fentanil bolusları",
+       "max": 12,
+       "fields": [
+        {
+         "id": "saat",
+         "t": "time",
+         "label": "Saat"
+        },
+        {
+         "id": "doz",
+         "t": "num",
+         "label": "Doz",
+         "min": 0,
+         "max": 300,
+         "unit": "µg"
+        }
+       ],
+       "add": "Bolus ekle"
+      },
+      {
+       "id": "toplam_fentanil",
+       "t": "calc",
+       "label": "TOPLAM İNTRAOPERATİF FENTANİL (indüksiyon + boluslar)",
+       "expr": "fentanil_ind_doz + SUM(bolus,doz)",
+       "unit": "µg",
+       "dec": 0
+      },
+      {
+       "id": "diger_opioid",
+       "t": "text",
+       "label": "Diğer intraoperatif opioid (varsa) — ilaç"
+      },
+      {
+       "id": "diger_opioid_doz",
+       "t": "text",
+       "label": "Diğer intraoperatif opioid — toplam doz"
+      },
+      {
+       "id": "diger_analjezik",
+       "t": "cb",
+       "label": "Diğer intraoperatif analjezikler",
+       "choices": [
+        "Yok",
+        "Ketamin",
+        "Lidokain inf.",
+        "Diğer"
+       ],
+       "req": true
+      },
+      {
+       "id": "diger_analjezik_diger",
+       "t": "text",
+       "label": "Diğer analjezik",
+       "showIf": {
+        "f": "diger_analjezik",
+        "in": [
+         "Diğer"
+        ]
+       },
+       "req": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "code": "F07",
+   "title": "7. Postoperatif Çalışma İlacı Uygulama Çizelgesi",
+   "when": "0–48 saat",
+   "sections": [
+    {
+     "id": "S0",
+     "title": "6 saatte bir, 48. saate kadar",
+     "items": [
+      {
+       "t": "hdr",
+       "label": "Doz 1 — planlanan: T0 + 6. saat"
+      },
+      {
+       "id": "doz1",
+       "t": "mc",
+       "label": "Doz 1 uygulandı",
+       "choices": [
+        "Evet",
+        "Hayır"
+       ],
+       "req": true
+      },
+      {
+       "id": "doz1_zaman",
+       "t": "dt",
+       "label": "Doz 1 — gerçek tarih / saat",
+       "showIf": {
+        "f": "doz1",
+        "in": [
+         "Evet"
+        ]
+       },
+       "req": true
+      },
+      {
+       "id": "doz1_neden",
+       "t": "text",
+       "label": "Doz 1 — uygulanmadıysa neden",
+       "showIf": {
+        "f": "doz1",
+        "in": [
+         "Hayır"
+        ]
+       },
+       "req": true
+      },
+      {
+       "t": "hdr",
+       "label": "Doz 2 — planlanan: T0 + 12. saat"
+      },
+      {
+       "id": "doz2",
+       "t": "mc",
+       "label": "Doz 2 uygulandı",
+       "choices": [
+        "Evet",
+        "Hayır"
+       ],
+       "req": true
+      },
+      {
+       "id": "doz2_zaman",
+       "t": "dt",
+       "label": "Doz 2 — gerçek tarih / saat",
+       "showIf": {
+        "f": "doz2",
+        "in": [
+         "Evet"
+        ]
+       },
+       "req": true
+      },
+      {
+       "id": "doz2_neden",
+       "t": "text",
+       "label": "Doz 2 — uygulanmadıysa neden",
+       "showIf": {
+        "f": "doz2",
+        "in": [
+         "Hayır"
+        ]
+       },
+       "req": true
+      },
+      {
+       "t": "hdr",
+       "label": "Doz 3 — planlanan: T0 + 18. saat"
+      },
+      {
+       "id": "doz3",
+       "t": "mc",
+       "label": "Doz 3 uygulandı",
+       "choices": [
+        "Evet",
+        "Hayır"
+       ],
+       "req": true
+      },
+      {
+       "id": "doz3_zaman",
+       "t": "dt",
+       "label": "Doz 3 — gerçek tarih / saat",
+       "showIf": {
+        "f": "doz3",
+        "in": [
+         "Evet"
+        ]
+       },
+       "req": true
+      },
+      {
+       "id": "doz3_neden",
+       "t": "text",
+       "label": "Doz 3 — uygulanmadıysa neden",
+       "showIf": {
+        "f": "doz3",
+        "in": [
+         "Hayır"
+        ]
+       },
+       "req": true
+      },
+      {
+       "t": "hdr",
+       "label": "Doz 4 — planlanan: T0 + 24. saat"
+      },
+      {
+       "id": "doz4",
+       "t": "mc",
+       "label": "Doz 4 uygulandı",
+       "choices": [
+        "Evet",
+        "Hayır"
+       ],
+       "req": true
+      },
+      {
+       "id": "doz4_zaman",
+       "t": "dt",
+       "label": "Doz 4 — gerçek tarih / saat",
+       "showIf": {
+        "f": "doz4",
+        "in": [
+         "Evet"
+        ]
+       },
+       "req": true
+      },
+      {
+       "id": "doz4_neden",
+       "t": "text",
+       "label": "Doz 4 — uygulanmadıysa neden",
+       "showIf": {
+        "f": "doz4",
+        "in": [
+         "Hayır"
+        ]
+       },
+       "req": true
+      },
+      {
+       "t": "hdr",
+       "label": "Doz 5 — planlanan: T0 + 30. saat"
+      },
+      {
+       "id": "doz5",
+       "t": "mc",
+       "label": "Doz 5 uygulandı",
+       "choices": [
+        "Evet",
+        "Hayır"
+       ],
+       "req": true
+      },
+      {
+       "id": "doz5_zaman",
+       "t": "dt",
+       "label": "Doz 5 — gerçek tarih / saat",
+       "showIf": {
+        "f": "doz5",
+        "in": [
+         "Evet"
+        ]
+       },
+       "req": true
+      },
+      {
+       "id": "doz5_neden",
+       "t": "text",
+       "label": "Doz 5 — uygulanmadıysa neden",
+       "showIf": {
+        "f": "doz5",
+        "in": [
+         "Hayır"
+        ]
+       },
+       "req": true
+      },
+      {
+       "t": "hdr",
+       "label": "Doz 6 — planlanan: T0 + 36. saat"
+      },
+      {
+       "id": "doz6",
+       "t": "mc",
+       "label": "Doz 6 uygulandı",
+       "choices": [
+        "Evet",
+        "Hayır"
+       ],
+       "req": true
+      },
+      {
+       "id": "doz6_zaman",
+       "t": "dt",
+       "label": "Doz 6 — gerçek tarih / saat",
+       "showIf": {
+        "f": "doz6",
+        "in": [
+         "Evet"
+        ]
+       },
+       "req": true
+      },
+      {
+       "id": "doz6_neden",
+       "t": "text",
+       "label": "Doz 6 — uygulanmadıysa neden",
+       "showIf": {
+        "f": "doz6",
+        "in": [
+         "Hayır"
+        ]
+       },
+       "req": true
+      },
+      {
+       "t": "hdr",
+       "label": "Doz 7 — planlanan: T0 + 42. saat"
+      },
+      {
+       "id": "doz7",
+       "t": "mc",
+       "label": "Doz 7 uygulandı",
+       "choices": [
+        "Evet",
+        "Hayır"
+       ],
+       "req": true
+      },
+      {
+       "id": "doz7_zaman",
+       "t": "dt",
+       "label": "Doz 7 — gerçek tarih / saat",
+       "showIf": {
+        "f": "doz7",
+        "in": [
+         "Evet"
+        ]
+       },
+       "req": true
+      },
+      {
+       "id": "doz7_neden",
+       "t": "text",
+       "label": "Doz 7 — uygulanmadıysa neden",
+       "showIf": {
+        "f": "doz7",
+        "in": [
+         "Hayır"
+        ]
+       },
+       "req": true
+      },
+      {
+       "t": "hdr",
+       "label": "Doz 8 — planlanan: T0 + 48. saat"
+      },
+      {
+       "id": "doz8",
+       "t": "mc",
+       "label": "Doz 8 uygulandı",
+       "choices": [
+        "Evet",
+        "Hayır"
+       ],
+       "req": true
+      },
+      {
+       "id": "doz8_zaman",
+       "t": "dt",
+       "label": "Doz 8 — gerçek tarih / saat",
+       "showIf": {
+        "f": "doz8",
+        "in": [
+         "Evet"
+        ]
+       },
+       "req": true
+      },
+      {
+       "id": "doz8_neden",
+       "t": "text",
+       "label": "Doz 8 — uygulanmadıysa neden",
+       "showIf": {
+        "f": "doz8",
+        "in": [
+         "Hayır"
+        ]
+       },
+       "req": true
+      }
+     ]
+    },
+    {
+     "id": "S1",
+     "title": "Özet",
+     "items": [
+      {
+       "id": "toplam_doz",
+       "t": "num",
+       "label": "Uygulanan toplam çalışma ilacı dozu sayısı (Doz 0 dahil) / 9",
+       "min": 0,
+       "max": 9,
+       "req": true
+      },
+      {
+       "id": "mitt",
+       "t": "mc",
+       "label": "Hasta en az bir doz çalışma ilacı aldı mı? (mITT için)",
+       "choices": [
+        "Evet",
+        "Hayır"
+       ],
+       "req": true
+      },
+      {
+       "t": "note",
+       "label": "GÜVENLİK: Doz 0 dahil 24 saat içinde en fazla 4 × 1000 mg çalışma tableti uygulanır. Hastaya çalışma dışı hiçbir parasetamol içeren ürün verilmemelidir — bkz. Bölüm 10.",
+       "tone": "warn"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "code": "F08",
+   "title": "8. Postoperatif Kurtarma Analjezi Rejimi",
+   "when": "48 saat sonrası",
+   "sections": [
+    {
+     "id": "S0",
+     "title": "",
+     "items": [
+      {
+       "t": "note",
+       "label": "Hangi rejimin kullanıldığı ZORUNLU alandır ve analizde düzeltme değişkeni olarak kullanılacaktır. Hasta başına yalnızca bir rejim seçiniz."
+      },
+      {
+       "id": "rejim",
+       "t": "mc",
+       "label": "Kullanılan rejim",
+       "choices": [
+        "A: Hasta kontrollü analjezi (PCA)",
+        "B: Sabit aralıklı kurtarma"
+       ],
+       "req": true
+      }
+     ]
+    },
+    {
+     "id": "RA",
+     "title": "Rejim A — PCA tramadol (talep dozu 10 mg, kilitleme 6 dk, sürekli infüzyon YOK)",
+     "items": [
+      {
+       "id": "a_talep_0_24",
+       "t": "num",
+       "label": "Talep (deneme) sayısı — 0–24 saat",
+       "min": 0,
+       "max": 2000
+      },
+      {
+       "id": "a_talep_24_48",
+       "t": "num",
+       "label": "Talep (deneme) sayısı — 24–48 saat",
+       "min": 0,
+       "max": 2000
+      },
+      {
+       "id": "a_talep_toplam",
+       "t": "calc",
+       "label": "Talep (deneme) sayısı — Toplam",
+       "expr": "a_talep_0_24 + a_talep_24_48",
+       "dec": 0
+      },
+      {
+       "id": "a_bolus_0_24",
+       "t": "num",
+       "label": "Verilen bolus sayısı — 0–24 saat",
+       "min": 0,
+       "max": 1000
+      },
+      {
+       "id": "a_bolus_24_48",
+       "t": "num",
+       "label": "Verilen bolus sayısı — 24–48 saat",
+       "min": 0,
+       "max": 1000
+      },
+      {
+       "id": "a_bolus_toplam",
+       "t": "calc",
+       "label": "Verilen bolus sayısı — Toplam",
+       "expr": "a_bolus_0_24 + a_bolus_24_48",
+       "dec": 0
+      },
+      {
+       "id": "a_tramadol_0_24",
+       "t": "num",
+       "label": "Toplam tramadol — 0–24 saat",
+       "min": 0,
+       "max": 5000,
+       "unit": "mg"
+      },
+      {
+       "id": "a_tramadol_24_48",
+       "t": "num",
+       "label": "Toplam tramadol — 24–48 saat",
+       "min": 0,
+       "max": 5000,
+       "unit": "mg"
+      },
+      {
+       "id": "a_tramadol_toplam",
+       "t": "calc",
+       "label": "Toplam tramadol — Toplam",
+       "expr": "a_tramadol_0_24 + a_tramadol_24_48",
+       "unit": "mg",
+       "dec": 0
+      }
+     ],
+     "showIf": {
+      "f": "rejim",
+      "in": [
+       "A: Hasta kontrollü analjezi (PCA)"
+      ]
+     }
+    },
+    {
+     "id": "RB",
+     "title": "Rejim B — Sabit aralıklı tramadol 1 mg/kg her 6 saatte bir + VAS > 4 ise istek üzerine",
+     "items": [
+      {
+       "id": "b_planli_0_24",
+       "t": "num",
+       "label": "Planlı doz sayısı — 0–24 saat",
+       "min": 0,
+       "max": 20
+      },
+      {
+       "id": "b_planli_24_48",
+       "t": "num",
+       "label": "Planlı doz sayısı — 24–48 saat",
+       "min": 0,
+       "max": 20
+      },
+      {
+       "id": "b_planli_toplam",
+       "t": "calc",
+       "label": "Planlı doz sayısı — Toplam",
+       "expr": "b_planli_0_24 + b_planli_24_48",
+       "dec": 0
+      },
+      {
+       "id": "b_istek_0_24",
+       "t": "num",
+       "label": "İstek üzerine (kurtarma) doz sayısı — 0–24 saat",
+       "min": 0,
+       "max": 50
+      },
+      {
+       "id": "b_istek_24_48",
+       "t": "num",
+       "label": "İstek üzerine (kurtarma) doz sayısı — 24–48 saat",
+       "min": 0,
+       "max": 50
+      },
+      {
+       "id": "b_istek_toplam",
+       "t": "calc",
+       "label": "İstek üzerine (kurtarma) doz sayısı — Toplam",
+       "expr": "b_istek_0_24 + b_istek_24_48",
+       "dec": 0
+      },
+      {
+       "id": "b_tramadol_0_24",
+       "t": "num",
+       "label": "Toplam tramadol — 0–24 saat",
+       "min": 0,
+       "max": 5000,
+       "unit": "mg"
+      },
+      {
+       "id": "b_tramadol_24_48",
+       "t": "num",
+       "label": "Toplam tramadol — 24–48 saat",
+       "min": 0,
+       "max": 5000,
+       "unit": "mg"
+      },
+      {
+       "id": "b_tramadol_toplam",
+       "t": "calc",
+       "label": "Toplam tramadol — Toplam",
+       "expr": "b_tramadol_0_24 + b_tramadol_24_48",
+       "unit": "mg",
+       "dec": 0
+      }
+     ],
+     "showIf": {
+      "f": "rejim",
+      "in": [
+       "B: Sabit aralıklı kurtarma"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "code": "F09",
+   "title": "9. Birincil Sonuç — 48 Saatlik Toplam Opioid Tüketimi",
+   "when": "48 saat sonrası",
+   "sections": [
+    {
+     "id": "S0",
+     "title": "9.1 Uygulanan opioidlerin dökümü",
+     "items": [
+      {
+       "id": "tramadol_0_24",
+       "t": "num",
+       "label": "Tramadol IV/PO — 0–24 saat",
+       "min": 0,
+       "max": 5000,
+       "unit": "mg"
+      },
+      {
+       "id": "tramadol_24_48",
+       "t": "num",
+       "label": "Tramadol IV/PO — 24–48 saat",
+       "min": 0,
+       "max": 5000,
+       "unit": "mg"
+      },
+      {
+       "id": "tramadol_toplam",
+       "t": "calc",
+       "label": "Tramadol IV/PO — Toplam",
+       "expr": "tramadol_0_24 + tramadol_24_48",
+       "unit": "mg",
+       "dec": 0
+      },
+      {
+       "id": "morfin_0_24",
+       "t": "num",
+       "label": "Morfin — 0–24 saat",
+       "min": 0,
+       "max": 5000,
+       "unit": "mg"
+      },
+      {
+       "id": "morfin_24_48",
+       "t": "num",
+       "label": "Morfin — 24–48 saat",
+       "min": 0,
+       "max": 5000,
+       "unit": "mg"
+      },
+      {
+       "id": "morfin_toplam",
+       "t": "calc",
+       "label": "Morfin — Toplam",
+       "expr": "morfin_0_24 + morfin_24_48",
+       "unit": "mg",
+       "dec": 0
+      },
+      {
+       "id": "fentanil_0_24",
+       "t": "num",
+       "label": "Fentanil — postoperatif — 0–24 saat",
+       "min": 0,
+       "max": 10000,
+       "unit": "µg"
+      },
+      {
+       "id": "fentanil_24_48",
+       "t": "num",
+       "label": "Fentanil — postoperatif — 24–48 saat",
+       "min": 0,
+       "max": 10000,
+       "unit": "µg"
+      },
+      {
+       "id": "fentanil_toplam",
+       "t": "calc",
+       "label": "Fentanil — postoperatif — Toplam",
+       "expr": "fentanil_0_24 + fentanil_24_48",
+       "unit": "µg",
+       "dec": 0
+      },
+      {
+       "id": "petidin_0_24",
+       "t": "num",
+       "label": "Petidin — 0–24 saat",
+       "min": 0,
+       "max": 5000,
+       "unit": "mg"
+      },
+      {
+       "id": "petidin_24_48",
+       "t": "num",
+       "label": "Petidin — 24–48 saat",
+       "min": 0,
+       "max": 5000,
+       "unit": "mg"
+      },
+      {
+       "id": "petidin_toplam",
+       "t": "calc",
+       "label": "Petidin — Toplam",
+       "expr": "petidin_0_24 + petidin_24_48",
+       "unit": "mg",
+       "dec": 0
+      },
+      {
+       "id": "diger_ad",
+       "t": "text",
+       "label": "Diğer opioid — ilaç adı"
+      },
+      {
+       "id": "diger_0_24",
+       "t": "num",
+       "label": "Diğer opioid — 0–24 saat",
+       "min": 0,
+       "max": 5000,
+       "unit": ""
+      },
+      {
+       "id": "diger_24_48",
+       "t": "num",
+       "label": "Diğer opioid — 24–48 saat",
+       "min": 0,
+       "max": 5000,
+       "unit": ""
+      },
+      {
+       "id": "diger_toplam",
+       "t": "calc",
+       "label": "Diğer opioid — Toplam",
+       "expr": "diger_0_24 + diger_24_48",
+       "unit": "",
+       "dec": 0
+      }
+     ]
+    },
+    {
+     "id": "S1",
+     "title": "9.2 IV morfin eşdeğeri hesabı (tramadol dönüşüm katsayısı = 0,15)",
+     "items": [
+      {
+       "id": "tramadol_me",
+       "t": "calc",
+       "label": "Tramadol toplam (mg) × 0,15 = IV morfin eşdeğeri",
+       "expr": "tramadol_toplam * 0.15",
+       "unit": "mg",
+       "dec": 1
+      },
+      {
+       "id": "diger_me",
+       "t": "num",
+       "label": "Diğer opioidlerin morfin eşdeğeri toplamı",
+       "min": 0,
+       "max": 2000,
+       "unit": "mg"
+      },
+      {
+       "id": "toplam_me",
+       "t": "calc",
+       "label": "TOPLAM 48 SAATLİK IV MORFİN EŞDEĞERİ (BİRİNCİL SONUÇ)",
+       "expr": "tramadol_me + diger_me",
+       "unit": "mg",
+       "dec": 1,
+       "strong": true
+      },
+      {
+       "id": "veri_kaynagi",
+       "t": "cb",
+       "label": "Veri kaynağı doğrulandı",
+       "choices": [
+        "Elektronik hasta kaydı (EMR)",
+        "PCA cihaz raporu",
+        "Hemşire ilaç çizelgesi"
+       ],
+       "req": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "code": "F10",
+   "title": "10. Eş Zamanlı Analjezikler ve Parasetamol Kontaminasyon Kontrolü",
+   "when": "48 saat sonrası",
+   "sections": [
+    {
+     "id": "S0",
+     "title": "",
+     "items": [
+      {
+       "id": "deksketoprofen",
+       "t": "mc",
+       "label": "Deksketoprofen uygulandı",
+       "choices": [
+        "Evet",
+        "Hayır"
+       ],
+       "req": true
+      },
+      {
+       "id": "deksketoprofen_0_24",
+       "t": "num",
+       "label": "Deksketoprofen — 0–24 saat toplam (mg)",
+       "min": 0,
+       "max": 100000,
+       "showIf": {
+        "f": "deksketoprofen",
+        "in": [
+         "Evet"
+        ]
+       },
+       "unit": "mg"
+      },
+      {
+       "id": "deksketoprofen_24_48",
+       "t": "num",
+       "label": "Deksketoprofen — 24–48 saat toplam (mg)",
+       "min": 0,
+       "max": 100000,
+       "showIf": {
+        "f": "deksketoprofen",
+        "in": [
+         "Evet"
+        ]
+       },
+       "unit": "mg"
+      },
+      {
+       "id": "diger_nsaii_ad",
+       "t": "text",
+       "label": "Diğer NSAİİ — ilaç adı"
+      },
+      {
+       "id": "diger_nsaii",
+       "t": "mc",
+       "label": "Diğer NSAİİ uygulandı",
+       "choices": [
+        "Evet",
+        "Hayır"
+       ],
+       "req": true
+      },
+      {
+       "id": "diger_nsaii_0_24",
+       "t": "num",
+       "label": "Diğer NSAİİ — 0–24 saat toplam (mg)",
+       "min": 0,
+       "max": 100000,
+       "showIf": {
+        "f": "diger_nsaii",
+        "in": [
+         "Evet"
+        ]
+       },
+       "unit": "mg"
+      },
+      {
+       "id": "diger_nsaii_24_48",
+       "t": "num",
+       "label": "Diğer NSAİİ — 24–48 saat toplam (mg)",
+       "min": 0,
+       "max": 100000,
+       "showIf": {
+        "f": "diger_nsaii",
+        "in": [
+         "Evet"
+        ]
+       },
+       "unit": "mg"
+      },
+      {
+       "id": "metamizol",
+       "t": "mc",
+       "label": "Metamizol uygulandı",
+       "choices": [
+        "Evet",
+        "Hayır"
+       ],
+       "req": true
+      },
+      {
+       "id": "metamizol_0_24",
+       "t": "num",
+       "label": "Metamizol — 0–24 saat toplam (mg)",
+       "min": 0,
+       "max": 100000,
+       "showIf": {
+        "f": "metamizol",
+        "in": [
+         "Evet"
+        ]
+       },
+       "unit": "mg"
+      },
+      {
+       "id": "metamizol_24_48",
+       "t": "num",
+       "label": "Metamizol — 24–48 saat toplam (mg)",
+       "min": 0,
+       "max": 100000,
+       "showIf": {
+        "f": "metamizol",
+        "in": [
+         "Evet"
+        ]
+       },
+       "unit": "mg"
+      },
+      {
+       "id": "antiemetik",
+       "t": "mc",
+       "label": "Ondansetron / antiemetik uygulandı",
+       "choices": [
+        "Evet",
+        "Hayır"
+       ],
+       "req": true
+      },
+      {
+       "id": "antiemetik_0_24",
+       "t": "num",
+       "label": "Ondansetron / antiemetik — 0–24 saat toplam (mg)",
+       "min": 0,
+       "max": 100000,
+       "showIf": {
+        "f": "antiemetik",
+        "in": [
+         "Evet"
+        ]
+       },
+       "unit": "mg"
+      },
+      {
+       "id": "antiemetik_24_48",
+       "t": "num",
+       "label": "Ondansetron / antiemetik — 24–48 saat toplam (mg)",
+       "min": 0,
+       "max": 100000,
+       "showIf": {
+        "f": "antiemetik",
+        "in": [
+         "Evet"
+        ]
+       },
+       "unit": "mg"
+      },
+      {
+       "id": "diger_ilac_ad",
+       "t": "text",
+       "label": "Diğer — ilaç adı"
+      },
+      {
+       "id": "diger_ilac",
+       "t": "mc",
+       "label": "Diğer uygulandı",
+       "choices": [
+        "Evet",
+        "Hayır"
+       ],
+       "req": true
+      },
+      {
+       "id": "diger_ilac_0_24",
+       "t": "num",
+       "label": "Diğer — 0–24 saat toplam (mg)",
+       "min": 0,
+       "max": 100000,
+       "showIf": {
+        "f": "diger_ilac",
+        "in": [
+         "Evet"
+        ]
+       },
+       "unit": "mg"
+      },
+      {
+       "id": "diger_ilac_24_48",
+       "t": "num",
+       "label": "Diğer — 24–48 saat toplam (mg)",
+       "min": 0,
+       "max": 100000,
+       "showIf": {
+        "f": "diger_ilac",
+        "in": [
+         "Evet"
+        ]
+       },
+       "unit": "mg"
+      }
+     ]
+    },
+    {
+     "id": "S1",
+     "title": "Parasetamol kontaminasyon kontrolü",
+     "items": [
+      {
+       "id": "calisma_disi_parasetamol",
+       "t": "mc",
+       "label": "Hastaya ÇALIŞMA DIŞI parasetamol içeren herhangi bir ürün verildi mi?",
+       "choices": [
+        "Hayır",
+        "Evet"
+       ],
+       "req": true
+      },
+      {
+       "t": "note",
+       "label": "EVET → aşağıyı doldurunuz ve protokol sapması bildiriniz (Bölüm 15).",
+       "showIf": {
+        "f": "calisma_disi_parasetamol",
+        "in": [
+         "Evet"
+        ]
+       },
+       "tone": "warn"
+      },
+      {
+       "id": "parasetamol_detay",
+       "t": "para",
+       "label": "Verildiyse: ilaç adı, toplam doz, tarih/saat",
+       "showIf": {
+        "f": "calisma_disi_parasetamol",
+        "in": [
+         "Evet"
+        ]
+       },
+       "req": true
+      },
+      {
+       "id": "parasetamol_toplam",
+       "t": "num",
+       "label": "48 saatlik toplam parasetamol maruziyeti (çalışma ilacı hariç)",
+       "min": 0,
+       "max": 20000,
+       "showIf": {
+        "f": "calisma_disi_parasetamol",
+        "in": [
+         "Evet"
+        ]
+       },
+       "unit": "mg"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "code": "F11",
+   "title": "11. Ağrı Skoru (VAS 0–10) İzlem Çizelgesi",
+   "when": "PACU – 48 saat",
+   "sections": [
+    {
+     "id": "S0",
+     "title": "Bazal ve PACU",
+     "items": [
+      {
+       "t": "note",
+       "label": "VAS: 0 = ağrı yok, 10 = hayal edilebilecek en şiddetli ağrı. Skorlar KÖR araştırmacı tarafından alınır. PACU'da ilk saatte en az iki ölçüm yapılmalıdır. Hasta uyuyorsa / uyandırılamıyorsa 'Yapılmadı' işaretlenip neden yazılır."
+      },
+      {
+       "t": "hdr",
+       "label": "Bazal — Ameliyathaneye varış"
+      },
+      {
+       "id": "vas_bazal",
+       "t": "scale",
+       "label": "Bazal — VAS (0–10)",
+       "min": 0,
+       "max": 10,
+       "na": "Yapılmadı",
+       "req": true
+      },
+      {
+       "id": "vas_bazal_zaman",
+       "t": "dt",
+       "label": "Bazal — tarih / saat",
+       "showIf": {
+        "f": "vas_bazal",
+        "in": [
+         "0",
+         "1",
+         "2",
+         "3",
+         "4",
+         "5",
+         "6",
+         "7",
+         "8",
+         "9",
+         "10"
+        ]
+       },
+       "req": true
+      },
+      {
+       "id": "vas_bazal_neden",
+       "t": "text",
+       "label": "Bazal — yapılmadıysa neden",
+       "showIf": {
+        "f": "vas_bazal",
+        "in": [
+         "Yapılmadı"
+        ]
+       },
+       "req": true
+      },
+      {
+       "t": "hdr",
+       "label": "PACU-1 — T0 + 30 dk"
+      },
+      {
+       "id": "vas_pacu1",
+       "t": "scale",
+       "label": "PACU-1 — VAS (0–10)",
+       "min": 0,
+       "max": 10,
+       "na": "Yapılmadı",
+       "req": true
+      },
+      {
+       "id": "vas_pacu1_zaman",
+       "t": "dt",
+       "label": "PACU-1 — tarih / saat",
+       "showIf": {
+        "f": "vas_pacu1",
+        "in": [
+         "0",
+         "1",
+         "2",
+         "3",
+         "4",
+         "5",
+         "6",
+         "7",
+         "8",
+         "9",
+         "10"
+        ]
+       },
+       "req": true
+      },
+      {
+       "id": "vas_pacu1_neden",
+       "t": "text",
+       "label": "PACU-1 — yapılmadıysa neden",
+       "showIf": {
+        "f": "vas_pacu1",
+        "in": [
+         "Yapılmadı"
+        ]
+       },
+       "req": true
+      },
+      {
+       "t": "hdr",
+       "label": "PACU-2 — T0 + 60 dk"
+      },
+      {
+       "id": "vas_pacu2",
+       "t": "scale",
+       "label": "PACU-2 — VAS (0–10)",
+       "min": 0,
+       "max": 10,
+       "na": "Yapılmadı",
+       "req": true
+      },
+      {
+       "id": "vas_pacu2_zaman",
+       "t": "dt",
+       "label": "PACU-2 — tarih / saat",
+       "showIf": {
+        "f": "vas_pacu2",
+        "in": [
+         "0",
+         "1",
+         "2",
+         "3",
+         "4",
+         "5",
+         "6",
+         "7",
+         "8",
+         "9",
+         "10"
+        ]
+       },
+       "req": true
+      },
+      {
+       "id": "vas_pacu2_neden",
+       "t": "text",
+       "label": "PACU-2 — yapılmadıysa neden",
+       "showIf": {
+        "f": "vas_pacu2",
+        "in": [
+         "Yapılmadı"
+        ]
+       },
+       "req": true
+      },
+      {
+       "t": "hdr",
+       "label": "PACU-3 — T0 + 90 dk"
+      },
+      {
+       "id": "vas_pacu3",
+       "t": "scale",
+       "label": "PACU-3 — VAS (0–10)",
+       "min": 0,
+       "max": 10,
+       "na": "Yapılmadı",
+       "req": true
+      },
+      {
+       "id": "vas_pacu3_zaman",
+       "t": "dt",
+       "label": "PACU-3 — tarih / saat",
+       "showIf": {
+        "f": "vas_pacu3",
+        "in": [
+         "0",
+         "1",
+         "2",
+         "3",
+         "4",
+         "5",
+         "6",
+         "7",
+         "8",
+         "9",
+         "10"
+        ]
+       },
+       "req": true
+      },
+      {
+       "id": "vas_pacu3_neden",
+       "t": "text",
+       "label": "PACU-3 — yapılmadıysa neden",
+       "showIf": {
+        "f": "vas_pacu3",
+        "in": [
+         "Yapılmadı"
+        ]
+       },
+       "req": true
+      },
+      {
+       "t": "hdr",
+       "label": "PACU-4 — T0 + 120 dk"
+      },
+      {
+       "id": "vas_pacu4",
+       "t": "scale",
+       "label": "PACU-4 — VAS (0–10)",
+       "min": 0,
+       "max": 10,
+       "na": "Yapılmadı",
+       "req": true
+      },
+      {
+       "id": "vas_pacu4_zaman",
+       "t": "dt",
+       "label": "PACU-4 — tarih / saat",
+       "showIf": {
+        "f": "vas_pacu4",
+        "in": [
+         "0",
+         "1",
+         "2",
+         "3",
+         "4",
+         "5",
+         "6",
+         "7",
+         "8",
+         "9",
+         "10"
+        ]
+       },
+       "req": true
+      },
+      {
+       "id": "vas_pacu4_neden",
+       "t": "text",
+       "label": "PACU-4 — yapılmadıysa neden",
+       "showIf": {
+        "f": "vas_pacu4",
+        "in": [
+         "Yapılmadı"
+        ]
+       },
+       "req": true
+      }
+     ]
+    },
+    {
+     "id": "S1",
+     "title": "Servis (S6 – S48)",
+     "items": [
+      {
+       "t": "hdr",
+       "label": "S6 — T0 + 6 saat"
+      },
+      {
+       "id": "vas_s6",
+       "t": "scale",
+       "label": "S6 — VAS (0–10)",
+       "min": 0,
+       "max": 10,
+       "na": "Yapılmadı",
+       "req": true
+      },
+      {
+       "id": "vas_s6_zaman",
+       "t": "dt",
+       "label": "S6 — tarih / saat",
+       "showIf": {
+        "f": "vas_s6",
+        "in": [
+         "0",
+         "1",
+         "2",
+         "3",
+         "4",
+         "5",
+         "6",
+         "7",
+         "8",
+         "9",
+         "10"
+        ]
+       },
+       "req": true
+      },
+      {
+       "id": "vas_s6_neden",
+       "t": "text",
+       "label": "S6 — yapılmadıysa neden",
+       "showIf": {
+        "f": "vas_s6",
+        "in": [
+         "Yapılmadı"
+        ]
+       },
+       "req": true
+      },
+      {
+       "t": "hdr",
+       "label": "S12 — T0 + 12 saat"
+      },
+      {
+       "id": "vas_s12",
+       "t": "scale",
+       "label": "S12 — VAS (0–10)",
+       "min": 0,
+       "max": 10,
+       "na": "Yapılmadı",
+       "req": true
+      },
+      {
+       "id": "vas_s12_zaman",
+       "t": "dt",
+       "label": "S12 — tarih / saat",
+       "showIf": {
+        "f": "vas_s12",
+        "in": [
+         "0",
+         "1",
+         "2",
+         "3",
+         "4",
+         "5",
+         "6",
+         "7",
+         "8",
+         "9",
+         "10"
+        ]
+       },
+       "req": true
+      },
+      {
+       "id": "vas_s12_neden",
+       "t": "text",
+       "label": "S12 — yapılmadıysa neden",
+       "showIf": {
+        "f": "vas_s12",
+        "in": [
+         "Yapılmadı"
+        ]
+       },
+       "req": true
+      },
+      {
+       "t": "hdr",
+       "label": "S18 — T0 + 18 saat"
+      },
+      {
+       "id": "vas_s18",
+       "t": "scale",
+       "label": "S18 — VAS (0–10)",
+       "min": 0,
+       "max": 10,
+       "na": "Yapılmadı",
+       "req": true
+      },
+      {
+       "id": "vas_s18_zaman",
+       "t": "dt",
+       "label": "S18 — tarih / saat",
+       "showIf": {
+        "f": "vas_s18",
+        "in": [
+         "0",
+         "1",
+         "2",
+         "3",
+         "4",
+         "5",
+         "6",
+         "7",
+         "8",
+         "9",
+         "10"
+        ]
+       },
+       "req": true
+      },
+      {
+       "id": "vas_s18_neden",
+       "t": "text",
+       "label": "S18 — yapılmadıysa neden",
+       "showIf": {
+        "f": "vas_s18",
+        "in": [
+         "Yapılmadı"
+        ]
+       },
+       "req": true
+      },
+      {
+       "t": "hdr",
+       "label": "S24 — T0 + 24 saat"
+      },
+      {
+       "id": "vas_s24",
+       "t": "scale",
+       "label": "S24 — VAS (0–10)",
+       "min": 0,
+       "max": 10,
+       "na": "Yapılmadı",
+       "req": true
+      },
+      {
+       "id": "vas_s24_zaman",
+       "t": "dt",
+       "label": "S24 — tarih / saat",
+       "showIf": {
+        "f": "vas_s24",
+        "in": [
+         "0",
+         "1",
+         "2",
+         "3",
+         "4",
+         "5",
+         "6",
+         "7",
+         "8",
+         "9",
+         "10"
+        ]
+       },
+       "req": true
+      },
+      {
+       "id": "vas_s24_neden",
+       "t": "text",
+       "label": "S24 — yapılmadıysa neden",
+       "showIf": {
+        "f": "vas_s24",
+        "in": [
+         "Yapılmadı"
+        ]
+       },
+       "req": true
+      },
+      {
+       "t": "hdr",
+       "label": "S30 — T0 + 30 saat"
+      },
+      {
+       "id": "vas_s30",
+       "t": "scale",
+       "label": "S30 — VAS (0–10)",
+       "min": 0,
+       "max": 10,
+       "na": "Yapılmadı",
+       "req": true
+      },
+      {
+       "id": "vas_s30_zaman",
+       "t": "dt",
+       "label": "S30 — tarih / saat",
+       "showIf": {
+        "f": "vas_s30",
+        "in": [
+         "0",
+         "1",
+         "2",
+         "3",
+         "4",
+         "5",
+         "6",
+         "7",
+         "8",
+         "9",
+         "10"
+        ]
+       },
+       "req": true
+      },
+      {
+       "id": "vas_s30_neden",
+       "t": "text",
+       "label": "S30 — yapılmadıysa neden",
+       "showIf": {
+        "f": "vas_s30",
+        "in": [
+         "Yapılmadı"
+        ]
+       },
+       "req": true
+      },
+      {
+       "t": "hdr",
+       "label": "S36 — T0 + 36 saat"
+      },
+      {
+       "id": "vas_s36",
+       "t": "scale",
+       "label": "S36 — VAS (0–10)",
+       "min": 0,
+       "max": 10,
+       "na": "Yapılmadı",
+       "req": true
+      },
+      {
+       "id": "vas_s36_zaman",
+       "t": "dt",
+       "label": "S36 — tarih / saat",
+       "showIf": {
+        "f": "vas_s36",
+        "in": [
+         "0",
+         "1",
+         "2",
+         "3",
+         "4",
+         "5",
+         "6",
+         "7",
+         "8",
+         "9",
+         "10"
+        ]
+       },
+       "req": true
+      },
+      {
+       "id": "vas_s36_neden",
+       "t": "text",
+       "label": "S36 — yapılmadıysa neden",
+       "showIf": {
+        "f": "vas_s36",
+        "in": [
+         "Yapılmadı"
+        ]
+       },
+       "req": true
+      },
+      {
+       "t": "hdr",
+       "label": "S42 — T0 + 42 saat"
+      },
+      {
+       "id": "vas_s42",
+       "t": "scale",
+       "label": "S42 — VAS (0–10)",
+       "min": 0,
+       "max": 10,
+       "na": "Yapılmadı",
+       "req": true
+      },
+      {
+       "id": "vas_s42_zaman",
+       "t": "dt",
+       "label": "S42 — tarih / saat",
+       "showIf": {
+        "f": "vas_s42",
+        "in": [
+         "0",
+         "1",
+         "2",
+         "3",
+         "4",
+         "5",
+         "6",
+         "7",
+         "8",
+         "9",
+         "10"
+        ]
+       },
+       "req": true
+      },
+      {
+       "id": "vas_s42_neden",
+       "t": "text",
+       "label": "S42 — yapılmadıysa neden",
+       "showIf": {
+        "f": "vas_s42",
+        "in": [
+         "Yapılmadı"
+        ]
+       },
+       "req": true
+      },
+      {
+       "t": "hdr",
+       "label": "S48 — T0 + 48 saat"
+      },
+      {
+       "id": "vas_s48",
+       "t": "scale",
+       "label": "S48 — VAS (0–10)",
+       "min": 0,
+       "max": 10,
+       "na": "Yapılmadı",
+       "req": true
+      },
+      {
+       "id": "vas_s48_zaman",
+       "t": "dt",
+       "label": "S48 — tarih / saat",
+       "showIf": {
+        "f": "vas_s48",
+        "in": [
+         "0",
+         "1",
+         "2",
+         "3",
+         "4",
+         "5",
+         "6",
+         "7",
+         "8",
+         "9",
+         "10"
+        ]
+       },
+       "req": true
+      },
+      {
+       "id": "vas_s48_neden",
+       "t": "text",
+       "label": "S48 — yapılmadıysa neden",
+       "showIf": {
+        "f": "vas_s48",
+        "in": [
+         "Yapılmadı"
+        ]
+       },
+       "req": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "code": "F12",
+   "title": "12. Hasta Memnuniyeti — Ağrı Yönetimi",
+   "when": "24. ve 48. saat",
+   "sections": [
+    {
+     "id": "S0",
+     "title": "",
+     "items": [
+      {
+       "t": "note",
+       "label": "Standart soru: “Ağrı tedavinizi nasıl değerlendirirsiniz?” 0 = çok kötü … 10 = mükemmel. Serviste, kör araştırmacı tarafından, birebir sorulur."
+      },
+      {
+       "t": "hdr",
+       "label": "24. saat"
+      },
+      {
+       "id": "mem_24",
+       "t": "scale",
+       "label": "24. saat — skor (0–10)",
+       "min": 0,
+       "max": 10,
+       "na": "Yapılmadı",
+       "req": true
+      },
+      {
+       "id": "mem_24_zaman",
+       "t": "dt",
+       "label": "24. saat — tarih / saat",
+       "showIf": {
+        "f": "mem_24",
+        "in": [
+         "0",
+         "1",
+         "2",
+         "3",
+         "4",
+         "5",
+         "6",
+         "7",
+         "8",
+         "9",
+         "10"
+        ]
+       },
+       "req": true
+      },
+      {
+       "id": "mem_24_neden",
+       "t": "text",
+       "label": "24. saat — yapılmadıysa neden",
+       "showIf": {
+        "f": "mem_24",
+        "in": [
+         "Yapılmadı"
+        ]
+       },
+       "req": true
+      },
+      {
+       "t": "hdr",
+       "label": "48. saat"
+      },
+      {
+       "id": "mem_48",
+       "t": "scale",
+       "label": "48. saat — skor (0–10)",
+       "min": 0,
+       "max": 10,
+       "na": "Yapılmadı",
+       "req": true
+      },
+      {
+       "id": "mem_48_zaman",
+       "t": "dt",
+       "label": "48. saat — tarih / saat",
+       "showIf": {
+        "f": "mem_48",
+        "in": [
+         "0",
+         "1",
+         "2",
+         "3",
+         "4",
+         "5",
+         "6",
+         "7",
+         "8",
+         "9",
+         "10"
+        ]
+       },
+       "req": true
+      },
+      {
+       "id": "mem_48_neden",
+       "t": "text",
+       "label": "48. saat — yapılmadıysa neden",
+       "showIf": {
+        "f": "mem_48",
+        "in": [
+         "Yapılmadı"
+        ]
+       },
+       "req": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "code": "F13",
+   "title": "13. Opioid İlişkili Semptom Sıkıntı Ölçeği (ORSDS)",
+   "when": "24. ve 48. saat",
+   "sections": [
+    {
+     "id": "S24",
+     "title": "13.1 ORSDS — 24. saat",
+     "items": [
+      {
+       "t": "note",
+       "label": "FREKANS: 0 yaşamadım, 1 nadiren, 2 ara sıra, 3 sık, 4 hemen hemen sürekli · ŞİDDET: 0 yaşamadım, 1 hafif, 2 orta, 3 ileri, 4 çok şiddetli · RAHATSIZLIK: 0 yaşamadım, 1 hiç rahatsız etmedi, 2 biraz, 3 oldukça, 4 çok fazla. Semptoma özgü skor = üç boyutun ortalaması; kompozit ORSDS = 12 semptomun ortalaması."
+      },
+      {
+       "id": "orsds24_zaman",
+       "t": "dt",
+       "label": "24. saat — tarih / saat",
+       "req": true
+      },
+      {
+       "id": "orsds24",
+       "t": "orsds",
+       "label": "ORSDS — 24. saat",
+       "symptoms": [
+        "Bulantı",
+        "Kusma",
+        "Kabızlık",
+        "İdrar yapmada zorluk",
+        "Konsantrasyon güçlüğü",
+        "Uykululuk / uyanık kalmada zorluk",
+        "Sersemlik / baş dönmesi",
+        "Zihin karışıklığı",
+        "Genel yorgunluk / halsizlik",
+        "Kaşıntı",
+        "Ağız kuruluğu",
+        "Baş ağrısı"
+       ],
+       "dims": [
+        [
+         "f",
+         "Frekans"
+        ],
+        [
+         "s",
+         "Şiddet"
+        ],
+        [
+         "r",
+         "Rahatsızlık"
+        ]
+       ],
+       "req": true
+      }
+     ]
+    },
+    {
+     "id": "S48",
+     "title": "13.2 ORSDS — 48. saat",
+     "items": [
+      {
+       "id": "orsds48_zaman",
+       "t": "dt",
+       "label": "48. saat — tarih / saat",
+       "req": true
+      },
+      {
+       "id": "orsds48",
+       "t": "orsds",
+       "label": "ORSDS — 48. saat",
+       "symptoms": [
+        "Bulantı",
+        "Kusma",
+        "Kabızlık",
+        "İdrar yapmada zorluk",
+        "Konsantrasyon güçlüğü",
+        "Uykululuk / uyanık kalmada zorluk",
+        "Sersemlik / baş dönmesi",
+        "Zihin karışıklığı",
+        "Genel yorgunluk / halsizlik",
+        "Kaşıntı",
+        "Ağız kuruluğu",
+        "Baş ağrısı"
+       ],
+       "dims": [
+        [
+         "f",
+         "Frekans"
+        ],
+        [
+         "s",
+         "Şiddet"
+        ],
+        [
+         "r",
+         "Rahatsızlık"
+        ]
+       ],
+       "req": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "code": "F14",
+   "title": "14. Güvenlik İzlemi ve Advers Olaylar",
+   "when": "PACU – 48 saat",
+   "sections": [
+    {
+     "id": "S0",
+     "title": "14.1 Sedasyon ve solunum izlemi",
+     "items": [
+      {
+       "t": "hdr",
+       "label": "PACU 60. dk"
+      },
+      {
+       "id": "sed_pacu60",
+       "t": "text",
+       "label": "PACU 60. dk — Ramsay/RASS"
+      },
+      {
+       "id": "sed_pacu60_rr",
+       "t": "num",
+       "label": "PACU 60. dk — solunum sayısı",
+       "min": 0,
+       "max": 60,
+       "unit": "/dk"
+      },
+      {
+       "id": "sed_pacu60_spo2",
+       "t": "num",
+       "label": "PACU 60. dk — SpO₂",
+       "min": 50,
+       "max": 100,
+       "unit": "%"
+      },
+      {
+       "id": "sed_pacu60_depr",
+       "t": "mc",
+       "label": "PACU 60. dk — solunum depresyonu",
+       "choices": [
+        "Evet",
+        "Hayır"
+       ],
+       "req": true
+      },
+      {
+       "t": "hdr",
+       "label": "24. saat"
+      },
+      {
+       "id": "sed_s24",
+       "t": "text",
+       "label": "24. saat — Ramsay/RASS"
+      },
+      {
+       "id": "sed_s24_rr",
+       "t": "num",
+       "label": "24. saat — solunum sayısı",
+       "min": 0,
+       "max": 60,
+       "unit": "/dk"
+      },
+      {
+       "id": "sed_s24_spo2",
+       "t": "num",
+       "label": "24. saat — SpO₂",
+       "min": 50,
+       "max": 100,
+       "unit": "%"
+      },
+      {
+       "id": "sed_s24_depr",
+       "t": "mc",
+       "label": "24. saat — solunum depresyonu",
+       "choices": [
+        "Evet",
+        "Hayır"
+       ],
+       "req": true
+      },
+      {
+       "t": "hdr",
+       "label": "48. saat"
+      },
+      {
+       "id": "sed_s48",
+       "t": "text",
+       "label": "48. saat — Ramsay/RASS"
+      },
+      {
+       "id": "sed_s48_rr",
+       "t": "num",
+       "label": "48. saat — solunum sayısı",
+       "min": 0,
+       "max": 60,
+       "unit": "/dk"
+      },
+      {
+       "id": "sed_s48_spo2",
+       "t": "num",
+       "label": "48. saat — SpO₂",
+       "min": 50,
+       "max": 100,
+       "unit": "%"
+      },
+      {
+       "id": "sed_s48_depr",
+       "t": "mc",
+       "label": "48. saat — solunum depresyonu",
+       "choices": [
+        "Evet",
+        "Hayır"
+       ],
+       "req": true
+      }
+     ]
+    },
+    {
+     "id": "S1",
+     "title": "14.2 Karaciğer güvenliği (asetaminofen maruziyeti nedeniyle)",
+     "items": [
+      {
+       "id": "alt_pre",
+       "t": "num",
+       "label": "ALT — preoperatif",
+       "min": 0,
+       "max": 5000,
+       "unit": "U/L"
+      },
+      {
+       "id": "alt_48",
+       "t": "num",
+       "label": "ALT — 48. saat (varsa)",
+       "min": 0,
+       "max": 5000,
+       "unit": "U/L"
+      },
+      {
+       "id": "alt_usn",
+       "t": "num",
+       "label": "ALT — normal üst sınır",
+       "min": 0,
+       "max": 5000,
+       "unit": "U/L"
+      },
+      {
+       "id": "ast_pre",
+       "t": "num",
+       "label": "AST — preoperatif",
+       "min": 0,
+       "max": 5000,
+       "unit": "U/L"
+      },
+      {
+       "id": "ast_48",
+       "t": "num",
+       "label": "AST — 48. saat (varsa)",
+       "min": 0,
+       "max": 5000,
+       "unit": "U/L"
+      },
+      {
+       "id": "ast_usn",
+       "t": "num",
+       "label": "AST — normal üst sınır",
+       "min": 0,
+       "max": 5000,
+       "unit": "U/L"
+      },
+      {
+       "id": "bilirubin_pre",
+       "t": "num",
+       "label": "Total bilirubin — preoperatif",
+       "min": 0,
+       "max": 50,
+       "unit": "mg/dL"
+      },
+      {
+       "id": "bilirubin_48",
+       "t": "num",
+       "label": "Total bilirubin — 48. saat (varsa)",
+       "min": 0,
+       "max": 50,
+       "unit": "mg/dL"
+      },
+      {
+       "id": "bilirubin_usn",
+       "t": "num",
+       "label": "Total bilirubin — normal üst sınır",
+       "min": 0,
+       "max": 50,
+       "unit": "mg/dL"
+      }
+     ]
+    },
+    {
+     "id": "S2",
+     "title": "14.3 Advers olaylar",
+     "items": [
+      {
+       "id": "ao",
+       "t": "rows",
+       "label": "Advers olaylar",
+       "max": 4,
+       "fields": [
+        {
+         "id": "tanim",
+         "t": "text",
+         "label": "Olay tanımı",
+         "req": true
+        },
+        {
+         "id": "baslangic",
+         "t": "dt",
+         "label": "Başlangıç"
+        },
+        {
+         "id": "bitis",
+         "t": "dt",
+         "label": "Bitiş"
+        },
+        {
+         "id": "siddet",
+         "t": "mc",
+         "label": "Şiddet",
+         "choices": [
+          "Hafif",
+          "Orta",
+          "Ağır"
+         ],
+         "req": true
+        },
+        {
+         "id": "iliski",
+         "t": "mc",
+         "label": "İlaç ilişkisi",
+         "choices": [
+          "Var",
+          "Yok"
+         ],
+         "req": true
+        },
+        {
+         "id": "sae",
+         "t": "mc",
+         "label": "Ciddi (SAE)",
+         "choices": [
+          "Evet",
+          "Hayır"
+         ],
+         "req": true
+        }
+       ],
+       "add": "Advers olay ekle",
+       "empty": "Advers olay yoksa boş bırakın."
+      },
+      {
+       "t": "note",
+       "label": "Ciddi advers olay (SAE) 24 saat içinde koordinasyon merkezine bildirilmelidir.",
+       "tone": "warn"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "code": "F15",
+   "title": "15. Protokol Sapmaları ve Körleme",
+   "when": "Çalışma sonu",
+   "sections": [
+    {
+     "id": "S0",
+     "title": "Protokol sapmaları",
+     "items": [
+      {
+       "id": "sapma",
+       "t": "rows",
+       "label": "Protokol sapmaları",
+       "max": 3,
+       "fields": [
+        {
+         "id": "tarih",
+         "t": "date",
+         "label": "Tarih",
+         "req": true
+        },
+        {
+         "id": "tanim",
+         "t": "text",
+         "label": "Sapma tanımı",
+         "req": true
+        },
+        {
+         "id": "kategori",
+         "t": "mc",
+         "label": "Kategori",
+         "choices": [
+          "Majör",
+          "Minör"
+         ],
+         "req": true
+        },
+        {
+         "id": "bildirildi",
+         "t": "mc",
+         "label": "Bildirildi",
+         "choices": [
+          "Evet",
+          "Hayır"
+         ],
+         "req": true
+        }
+       ],
+       "add": "Sapma ekle",
+       "empty": "Sapma yoksa boş bırakın."
+      }
+     ]
+    },
+    {
+     "id": "S1",
+     "title": "Körleme",
+     "items": [
+      {
+       "id": "korleme",
+       "t": "mc",
+       "label": "Körleme bozuldu mu (unblinding)?",
+       "choices": [
+        "Hayır",
+        "Evet"
+       ],
+       "req": true
+      },
+      {
+       "id": "korleme_zaman",
+       "t": "dt",
+       "label": "Körleme bozulma tarihi / saati",
+       "showIf": {
+        "f": "korleme",
+        "in": [
+         "Evet"
+        ]
+       },
+       "req": true
+      },
+      {
+       "id": "korleme_neden",
+       "t": "text",
+       "label": "Körleme bozulma nedeni",
+       "showIf": {
+        "f": "korleme",
+        "in": [
+         "Evet"
+        ]
+       },
+       "req": true
+      },
+      {
+       "id": "korleme_kisi",
+       "t": "text",
+       "label": "Körlemeyi bozan kişi ve gerekçesi",
+       "showIf": {
+        "f": "korleme",
+        "in": [
+         "Evet"
+        ]
+       },
+       "req": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "code": "F16",
+   "title": "16. Çalışma Sonu Durumu",
+   "when": "Çalışma sonu",
+   "sections": [
+    {
+     "id": "S0",
+     "title": "",
+     "items": [
+      {
+       "id": "tamamlandi",
+       "t": "mc",
+       "label": "48 saatlik izlem tamamlandı",
+       "choices": [
+        "Evet",
+        "Hayır"
+       ],
+       "req": true
+      },
+      {
+       "id": "neden",
+       "t": "mc",
+       "label": "Tamamlanmadıysa neden",
+       "choices": [
+        "48 saatten önce taburcu",
+        "Yoğun bakıma devir",
+        "Reoperasyon",
+        "Hasta onamını geri çekti",
+        "Ölüm",
+        "Diğer"
+       ],
+       "showIf": {
+        "f": "tamamlandi",
+        "in": [
+         "Hayır"
+        ]
+       },
+       "req": true
+      },
+      {
+       "id": "neden_diger",
+       "t": "text",
+       "label": "Diğer neden",
+       "showIf": {
+        "f": "neden",
+        "in": [
+         "Diğer"
+        ]
+       },
+       "req": true
+      },
+      {
+       "id": "cikis_zamani",
+       "t": "dt",
+       "label": "Çalışmadan çıkış tarihi / saati",
+       "req": true
+      },
+      {
+       "id": "kalis_gun",
+       "t": "num",
+       "label": "Hastanede kalış süresi",
+       "min": 0,
+       "max": 365,
+       "req": true,
+       "unit": "gün"
+      },
+      {
+       "t": "note",
+       "label": "Kağıt form kaynak dokümandır (ICH-GCP E6). Bu uygulama transkripsiyon içindir; düzeltmeler gerekçesiyle kaydedilir."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

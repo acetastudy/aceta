@@ -1,10 +1,13 @@
-ACETA KAPI SAYFASI (GitHub Pages)
+ACETA — Olgu Rapor Formu (CRF Sürüm 4.1) mobil veri giriş uygulaması
+Adres: https://acetastudy.github.io/aceta/
 
-1) APP_URL hazır: uygulama linki index.html içine yerleştirildi (değiştirmeniz gerekmez).
-2) github.com'da ücretsiz hesap açın → sağ üst "+" → New repository → ad: aceta → Public → Create.
-3) "uploading an existing file" bağlantısına tıklayın → bu klasördeki TÜM dosyaları sürükleyin
-   (BENIOKU.txt dahil olabilir) → Commit changes.
-4) Settings → Pages → Branch: main, klasör: / (root) → Save. 1-2 dakika bekleyin.
-5) Link: https://KULLANICI-ADINIZ.github.io/aceta/  → merkezlere bu link gönderilir.
+Dosyalar
+- index.html  : uygulama (ana ekran, olgu listesi, form motoru, sorun/öneri)
+- forms.json  : 17 formun tanımı (CRF 4.1). Form değişiklikleri YALNIZCA bu dosyada yapılır.
+- manifest.webmanifest, sw.js, *.png : ana ekran simgesi ve uygulama ayarları
 
-Linki sonradan değiştirmek için: GitHub'da index.html → kalem simgesi → APP_URL satırı → Commit.
+Veriler bu depoda DEĞİL; Apps Script veri servisi üzerinden sahibin Google Drive'ındaki
+"ACETA — Veri v2" tablosuna yazılır. Her form kendi sekmesinde (F00…F16), düzeltmeler yeni satır olarak.
+
+forms.json'da her alanın "id" değeri tablodaki sütunun kimliğidir: bir alanın metni değişebilir,
+ama "id" değiştirilmemelidir (değişirse yeni sütun açılır).
